@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Smart Order</title>
+</head>
+<body>
+<h2>Đặt món nhanh</h2>
+<ul>
+    <li>Cơm gà - 50000 x 2</li>
+    <li>Trà đào - 30000 x 1</li>
+</ul>
+<ul>
+    <li th:each="item : ${items}">
+        <span th:text="${item.name}">Tên món</span> -
+        <span th:text="${item.price}">0</span> x
+        <span th:text="${item.quantity}">0</span>
+    </li>
+</ul>
+<h3>
+    Tổng tiền:
+    <span th:text="${total}">130000</span>
+</h3>
+<div th:if="${error}" style="color:red">
+    <p th:text="${error}"></p>
+</div>
+</body>
+</html>
